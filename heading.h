@@ -33,20 +33,20 @@ public:
 
     // adds value on top of stack
     void push(int value) {
-        cout << "\tTime Complexity: O(1)" << endl;
+        cout << "\tPush Time Complexity: O(1), Auxiliary Space: O(1)" << endl;
         values.push_back(value);
     }
 
     // returs top value
     int top() const {
-        cout << "\tTime Complexity: O(1)" << endl;
+        cout << "\tTop Time Complexity: O(1), Auxiliary Space: O(1)" << endl;
         if (empty()) throw underflow_error("empty stack");
         return values.back();
     }
 
     // removes top value
     void pop() {
-        cout << "\tTime Complexity: O(1)" << endl;
+        cout << "\tPop Time Complexity: O(1), Auxiliary Space: O(1)" << endl;
         if (empty()) throw underflow_error("empty stack");
         values.pop_back();
     }
@@ -60,6 +60,6 @@ public:
         }
         if (empty()) cout << "(empty, pop would underflow)";
         cout << " <- bottom" << endl;
-        cout << "\t" << "size = " << size() << ", Time Complexity: O(n)" << endl;
+        cout << "\t" << "size = " << size() << ", Display Time Complexity: O(n), Auxiliary Space: O(1)" << endl;
     }
 };

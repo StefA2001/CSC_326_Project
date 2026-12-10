@@ -35,12 +35,12 @@ void printArray(int data[], int size, int capacity) {
     }
     cout << endl << "\t" << "size = " << size << ", capacity = " << capacity;
     if (size == capacity) cout << " (full)";
-    cout << ", Time Complexity: O(n)" << endl;
+    cout << ", Display Time Complexity: O(n), Auxiliary Space: O(1)" << endl;
 }
 
 // linear search returns index or -1
 int searchArray(int data[], int size, int target) {
-    cout << "\tTime Complexity: O(n)" << endl;
+    cout << "\tSearch Time Complexity: O(n), Auxiliary Space: O(1)" << endl;
     int foundIndex = -1; //start not foubd
     for (int i = 0; i < size; ++i) {
         cout << "\t  index " << i << ": " << data[i] << endl;
@@ -54,7 +54,7 @@ int searchArray(int data[], int size, int target) {
 
 // shifts right then puts value at index
 void insertAt(int data[], int& size, int insertIndex, int value) {
-    cout << "\tTime Complexity: O(n)" << endl;
+    cout << "\tInsert Time Complexity: O(n), Auxiliary Space: O(1)" << endl;
     for (int i = size; i > insertIndex; --i) {
         cout << "\t  shift " << data[i - 1] << " from index " << i - 1 << " to " << i << endl;
         data[i] = data[i - 1];
@@ -65,7 +65,7 @@ void insertAt(int data[], int& size, int insertIndex, int value) {
 
 // shifts left to remove value at index
 void deleteAt(int data[], int& size, int deleteIndex) {
-    cout << "\tTime Complexity: O(n)" << endl;
+    cout << "\tRemove Time Complexity: O(n), Auxiliary Space: O(1)" << endl;
     for (int i = deleteIndex; i < size - 1; ++i) {
         cout << "\t  shift " << data[i + 1] << " from index " << i + 1 << " to " << i << endl;
         data[i] = data[i + 1];
@@ -139,12 +139,12 @@ void printList(Node* head) {
         ++i;
     }
     cout << "nullptr" << endl;
-    cout << "\t" << "size = " << i << ", Time Complexity: O(n)" << endl;
+    cout << "\t" << "size = " << i << ", Display Time Complexity: O(n), Auxiliary Space: O(1)" << endl;
 }
 
 // finds first node with target or nullptr
 Node* findValue(Node* head, int target) {
-    cout << "\tTime Complexity: O(n)" << endl;
+    cout << "\tSearch Time Complexity: O(n), Auxiliary Space: O(1)" << endl;
     while (head != nullptr) {
         if (head->data == target) return head;
         head = head->next;
@@ -154,13 +154,13 @@ Node* findValue(Node* head, int target) {
 
 // adds value to front of list
 void pushFront(Node*& head, int value) {
-    cout << "\tTime Complexity: O(1)" << endl;
+    cout << "\tInsert at front Time Complexity: O(1), Auxiliary Space: O(1)" << endl;
     head = new Node{ value, head };
 }
 
 // adds value to end of list
 void pushBack(Node*& head, int value) {
-    cout << "\tTime Complexity: O(n)" << endl;
+    cout << "\tInsert at end Time Complexity: O(n), Auxiliary Space: O(1)" << endl;
     Node* n = new Node{ value, nullptr };
     if (head == nullptr) { head = n; return; }
     Node* cur = head;
@@ -170,7 +170,6 @@ void pushBack(Node*& head, int value) {
 
 // adds new node after given node
 void insertAfter(Node* previous, int value) {
-    if (previous == nullptr) return;
     Node* n = new Node{ value, previous->next };
     previous->next = n;
 }
@@ -193,7 +192,7 @@ void deleteAfter(Node* previous) {
 
 // deletes first node with target, returns true if deleted, false if not found
 bool deleteValue(Node*& head, int target) {
-    cout << "\tTime Complexity: O(n)" << endl;
+    cout << "\tDelete value Time Complexity: O(n), Auxiliary Space: O(1)" << endl;
     if (head == nullptr) return false;
     if (head->data == target) {
         popFront(head);
@@ -212,7 +211,7 @@ bool deleteValue(Node*& head, int target) {
 
 // deletes every node in list
 void clear(Node*& head) {
-    cout << "\tTime Complexity: O(n)" << endl;
+    cout << "\tClear Time Complexity: O(n), Auxiliary Space: O(1)" << endl;
     while (head != nullptr) {
         Node* removed = head;
         head = head->next;
@@ -285,7 +284,7 @@ void listMenu(Node*& head) {
             else {
                 cout << endl << "Before:" << endl;
                 printList(head);
-                cout << "\tTime Complexity: O(1)" << endl;
+                cout << "\tDelete front Time Complexity: O(1), Auxiliary Space: O(1)" << endl;
                 popFront(head);
                 cout << endl << "After:" << endl;
                 printList(head);
@@ -318,7 +317,7 @@ bool matches(char opening, char closing) {
 
 // checks if delimiters are balanced using stack
 bool balanced(const string& text) {
-    cout << "\tTime Complexity: O(n)" << endl;
+    cout << "\tBalanced check Time Complexity: O(n), Auxiliary Space: O(n)" << endl;
     stack<char> openings;
 
     for (char c : text) {
@@ -410,7 +409,7 @@ void printQueue(queue<int> q) {
         ++i;
     }
     cout << " <- rear" << endl;
-    cout << "\t" << "size = " << i << ", Time Complexity: O(n)" << endl;
+    cout << "\t" << "size = " << i << ", Display Time Complexity: O(n), Auxiliary Space: O(n)" << endl;
 }
 
 // queue menu loop
@@ -434,7 +433,7 @@ void queueMenu(queue<int>& q) {
             int value = readInt("Value: ");
             cout << endl << "Before:" << endl;
             printQueue(q);
-            cout << "\tTime Complexity: O(1)" << endl;
+            cout << "\tEnqueue Time Complexity: O(1), Auxiliary Space: O(1)" << endl;
             q.push(value);
             cout << endl << "After:" << endl;
             printQueue(q);
@@ -442,21 +441,27 @@ void queueMenu(queue<int>& q) {
         else if (choice == 2) {
             cout << endl << "Before:" << endl;
             printQueue(q);
-            if (q.empty()) cout << "QUEUE UNDERFLOW: cannot dequeue an empty queue." << endl;
-            else {
-                cout << "\tTime Complexity: O(1)" << endl;
+            bool underflow = q.empty();
+            if (!underflow) {
+                cout << "\tDequeue Time Complexity: O(1), Auxiliary Space: O(1)" << endl;
                 q.pop();
             }
             cout << endl << "After:" << endl;
             printQueue(q);
+            if (underflow) {
+                cout << endl
+                    << "\t### Warning UNDERFLOW Detected! ###" << endl
+                    << "\t### Warning UNDERFLOW Detected! ###" << endl
+                    << "\t### Warning UNDERFLOW Detected! ###" << endl;
+            }
         }
         else if (choice == 3) {
             if (q.empty()) cout << "QUEUE UNDERFLOW: queue is empty." << endl;
-            else cout << "\tTime Complexity: O(1)" << endl << "Front = " << q.front() << endl;
+            else cout << "\tFront Time Complexity: O(1), Auxiliary Space: O(1)" << endl << "Front = " << q.front() << endl;
         }
         else if (choice == 4) {
             if (q.empty()) cout << "QUEUE UNDERFLOW: queue is empty." << endl;
-            else cout << "\tTime Complexity: O(1)" << endl << "Back = " << q.back() << endl;
+            else cout << "\tBack Time Complexity: O(1), Auxiliary Space: O(1)" << endl << "Back = " << q.back() << endl;
         }
         else if (choice == 5) {
             if (q.empty()) cout << "Queue is empty." << endl;

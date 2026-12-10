@@ -35,14 +35,24 @@ int main() {
                 data = new int[capacity];
             }
             arrayMenu(data, size, capacity);
+            delete[] data; //free array when leaving
+            data = nullptr;
+            size = 0;
         }
-        else if (choice == 2) listMenu(head);
-        else if (choice == 3) stackMenu(s);
-        else if (choice == 4) queueMenu(q);
+        else if (choice == 2) {
+            listMenu(head);
+            clear(head); //free nodes when leaving
+        }
+        else if (choice == 3) {
+            stackMenu(s);
+            s = Stack(); //empty stack when leaving
+        }
+        else if (choice == 4) {
+            queueMenu(q);
+            q = queue<int>(); //empty queue when leaving
+        }
     }
 
-    clear(head);
-    delete[] data;
     cout << "Goodbye!" << endl;
     return 0;
 }
